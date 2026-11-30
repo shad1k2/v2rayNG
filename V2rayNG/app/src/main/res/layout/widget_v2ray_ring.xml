@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2x2 square widget: center connect button + up to 4 server circles in the corners. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp"
+    android:background="@drawable/widget_bg_material3">
+
+    <!-- Top-left server -->
+    <ImageView
+        android:id="@+id/widget_server_1"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="2dp"
+        android:contentDescription="@string/app_widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_slot_preview" />
+
+    <!-- Top-right server -->
+    <ImageView
+        android:id="@+id/widget_server_2"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="2dp"
+        android:contentDescription="@string/app_widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_slot_preview" />
+
+    <!-- Bottom-left server -->
+    <ImageView
+        android:id="@+id/widget_server_3"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="2dp"
+        android:contentDescription="@string/app_widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_slot_preview" />
+
+    <!-- Bottom-right server -->
+    <ImageView
+        android:id="@+id/widget_server_4"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="2dp"
+        android:contentDescription="@string/app_widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_slot_preview" />
+
+    <!-- Center connect / disconnect button -->
+    <ImageView
+        android:id="@+id/btn_toggle_vpn"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="center"
+        android:contentDescription="@string/app_widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_center_preview" />
+</FrameLayout>

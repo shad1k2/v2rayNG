@@ -187,7 +187,11 @@ class WidgetProvider : AppWidgetProvider() {
         val center = size / 2f
         val radius = center - dpF(context, 1.5f)
         val fill = color(context, if (selected) R.color.widget_primary else R.color.widget_surface_variant)
-        val ring = color(context, if (selected) R.color.widget_primary else R.color.widget_outline)
+        val ring = if (selected) {
+            color(context, R.color.widget_primary)
+        } else {
+            tinted(context, R.color.widget_text_secondary, 0x59)
+        }
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Paint.Style.FILL
@@ -202,16 +206,14 @@ class WidgetProvider : AppWidgetProvider() {
         // Selected slot gets a soft halo so the active profile is obvious.
         if (selected) {
             paint.strokeWidth = dpF(context, 1f)
-            paint.color = color(context, R.color.widget_on_primary).let {
-                Color.argb(90, Color.red(it), Color.green(it), Color.blue(it))
-            }
+            paint.color = tinted(context, R.color.widget_on_primary, 90)
             canvas.drawCircle(center, center, radius - dpF(context, 3.5f), paint)
         }
 
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textAlign = Paint.Align.CENTER
             typeface = if (isFlag(label)) Typeface.DEFAULT else Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            textSize = size * if (isFlag(label)) 0.42f else 0.38f
+            textSize = size * if (isFlag(label)) 0.52f else 0.38f
             color = color(context, if (selected) R.color.widget_on_primary else R.color.widget_text_primary)
         }
         val metrics = text.fontMetrics
@@ -230,7 +232,7 @@ class WidgetProvider : AppWidgetProvider() {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = dpF(context, 1f)
-        paint.color = color(context, R.color.widget_outline)
+        paint.color = tinted(context, R.color.widget_text_secondary, 0x59)
         canvas.drawCircle(center, center, radius, paint)
 
         paint.style = Paint.Style.FILL
@@ -265,10 +267,11 @@ class WidgetProvider : AppWidgetProvider() {
 
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = dpF(context, 1.2f)
-        paint.color = color(
-            context,
-            if (running) R.color.widget_primary else R.color.widget_outline,
-        )
+        paint.color = if (running) {
+            color(context, R.color.widget_primary)
+        } else {
+            tinted(context, R.color.widget_text_secondary, 0x59)
+        }
         canvas.drawCircle(center, center, radius, paint)
 
         val iconColor = color(
@@ -306,6 +309,11 @@ class WidgetProvider : AppWidgetProvider() {
         (value * context.resources.displayMetrics.density).coerceAtLeast(0.5f)
 
     private fun color(context: Context, resId: Int): Int = context.getColor(resId)
+
+    private fun tinted(context: Context, resId: Int, alpha: Int): Int {
+        val base = color(context, resId)
+        return Color.argb(alpha, Color.red(base), Color.green(base), Color.blue(base))
+    }
 
     private fun isFlag(text: String): Boolean =
         text.length >= 2 && text.codePointAt(0) in 0x1F1E6..0x1F1FF

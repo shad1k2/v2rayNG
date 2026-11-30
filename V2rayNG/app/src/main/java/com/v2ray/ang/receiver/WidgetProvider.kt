@@ -185,7 +185,7 @@ class WidgetProvider : AppWidgetProvider() {
         val canvas = Canvas(bitmap)
 
         val center = size / 2f
-        val radius = center - dp(context, 1.5f)
+        val radius = center - dpF(context, 1.5f)
         val fill = color(context, if (selected) R.color.widget_primary else R.color.widget_surface_variant)
         val ring = color(context, if (selected) R.color.widget_primary else R.color.widget_outline)
 
@@ -195,17 +195,17 @@ class WidgetProvider : AppWidgetProvider() {
         canvas.drawCircle(center, center, radius, paint)
 
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = dp(context, if (selected) 2.5f else 1f)
+        paint.strokeWidth = dpF(context, if (selected) 2.5f else 1f)
         paint.color = ring
         canvas.drawCircle(center, center, radius, paint)
 
         // Selected slot gets a soft halo so the active profile is obvious.
         if (selected) {
-            paint.strokeWidth = dp(context, 1f)
+            paint.strokeWidth = dpF(context, 1f)
             paint.color = color(context, R.color.widget_on_primary).let {
                 Color.argb(90, Color.red(it), Color.green(it), Color.blue(it))
             }
-            canvas.drawCircle(center, center, radius - dp(context, 3.5f), paint)
+            canvas.drawCircle(center, center, radius - dpF(context, 3.5f), paint)
         }
 
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -225,18 +225,18 @@ class WidgetProvider : AppWidgetProvider() {
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val center = size / 2f
-        val radius = center - dp(context, 1.5f)
+        val radius = center - dpF(context, 1.5f)
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = dp(context, 1f)
+        paint.strokeWidth = dpF(context, 1f)
         paint.color = color(context, R.color.widget_outline)
         canvas.drawCircle(center, center, radius, paint)
 
         paint.style = Paint.Style.FILL
         paint.color = color(context, R.color.widget_text_secondary)
         val arm = radius * 0.45f
-        val bar = dp(context, 1.2f)
+        val bar = dpF(context, 1.2f)
         canvas.drawRoundRect(
             RectF(center - arm, center - bar / 2f, center + arm, center + bar / 2f),
             bar, bar, paint,
@@ -253,7 +253,7 @@ class WidgetProvider : AppWidgetProvider() {
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val center = size / 2f
-        val radius = center - dp(context, 1f)
+        val radius = center - dpF(context, 1f)
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Paint.Style.FILL
@@ -264,7 +264,7 @@ class WidgetProvider : AppWidgetProvider() {
         canvas.drawCircle(center, center, radius, paint)
 
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = dp(context, 1.2f)
+        paint.strokeWidth = dpF(context, 1.2f)
         paint.color = color(
             context,
             if (running) R.color.widget_primary else R.color.widget_outline,
@@ -275,7 +275,7 @@ class WidgetProvider : AppWidgetProvider() {
             context,
             if (running) R.color.widget_on_primary else R.color.widget_text_secondary,
         )
-        drawPowerIcon(canvas, center, radius * 0.62f, iconColor, dp(context, 2.6f))
+        drawPowerIcon(canvas, center, radius * 0.62f, iconColor, dpF(context, 2.6f))
         return bitmap
     }
 
@@ -301,6 +301,9 @@ class WidgetProvider : AppWidgetProvider() {
 
     private fun dp(context: Context, value: Float): Int =
         (value * context.resources.displayMetrics.density).toInt().coerceAtLeast(1)
+
+    private fun dpF(context: Context, value: Float): Float =
+        (value * context.resources.displayMetrics.density).coerceAtLeast(0.5f)
 
     private fun color(context: Context, resId: Int): Int = context.getColor(resId)
 

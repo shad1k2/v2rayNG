@@ -79,21 +79,21 @@ jobs:
         distribution: 'temurin'
         java-version: '21'
 
-    - name: Build Debug APK
+    - name: Build Debug APK (arm64-v8a only)
       run: |
         cd ${{ github.workspace }}/V2rayNG
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
-        ./gradlew assemblePlaystoreDebug assembleFdroidDebug
+        ./gradlew assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a
 
-    - name: Rename APKs
+    - name: Collect APK
       run: |
         mkdir -p out
-        find ${{ github.workspace }}/V2rayNG/app/build/outputs/apk -name '*.apk' -exec cp {} out/ \;
+        find ${{ github.workspace }}/V2rayNG/app/build/outputs/apk -name '*arm64-v8a*.apk' -exec cp {} out/ \;
         ls -la out/
 
-    - name: Upload Debug APKs
+    - name: Upload APK
       uses: actions/upload-artifact@v7
       with:
-        name: v2rayng-widget-debug-apk
+        name: v2rayng-widget-arm64
         path: out/*.apk

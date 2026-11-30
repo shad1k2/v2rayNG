@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fallback palette (API < 31, dark). Baseline Material 3 dark. -->
+<resources>
+    <color name="widget_surface_container">#1C1B1F</color>
+    <color name="widget_outline">#49454F</color>
+    <color name="widget_primary">#D0BCFF</color>
+    <color name="widget_primary_container">#4F378B</color>
+    <color name="widget_on_primary">#381E72</color>
+    <color name="widget_surface_variant">#49454F</color>
+    <color name="widget_text_primary">#E6E1E5</color>
+    <color name="widget_text_secondary">#CAC4D0</color>
+    <color name="widget_icon_tint">#D0BCFF</color>
+</resources>

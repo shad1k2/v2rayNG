@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Fallback palette (API < 31, light). Baseline Material 3 seed #6750A4. -->
 <resources>
-    <!-- Material 3 Seed: #6750A4 (Primary) -->
     <color name="widget_surface_container">#FFFBFE</color>
     <color name="widget_outline">#E7E0EC</color>
     <color name="widget_primary">#6750A4</color>

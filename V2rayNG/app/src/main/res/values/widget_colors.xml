@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Seed: #6750A4 (Primary) -->
+    <color name="widget_surface_container">#FFFBFE</color>
+    <color name="widget_outline">#E7E0EC</color>
+    <color name="widget_primary">#6750A4</color>
+    <color name="widget_primary_container">#EADDFF</color>
+    <color name="widget_on_primary">#FFFFFF</color>
+    <color name="widget_surface_variant">#E7E0EC</color>
+    <color name="widget_text_primary">#1C1B1F</color>
+    <color name="widget_text_secondary">#66696E</color>
+    <color name="widget_icon_tint">#6750A4</color>
+</resources>

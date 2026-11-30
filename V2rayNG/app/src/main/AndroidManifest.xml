@@ -293,7 +293,7 @@
             android:process=":daemon">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/app_widget_provider" />
+                android:resource="@xml/app_widget_provider_material3" />
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="${applicationId}.action.widget.click" />
